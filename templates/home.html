@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}SkillSync AI | Find Your Best Career Path{% endblock %}
+
+{% block content %}
+<section class="hero section-space">
+    <div class="container hero-grid">
+        <div class="hero-copy reveal">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> AI-powered career intelligence</div>
+            <h1>Turn your skills into a <span>career direction.</span></h1>
+            <p class="hero-text">Discover where your potential fits best. SkillSync AI analyzes your profile, highlights your strengths, and maps a personalized route toward your ideal career.</p>
+            <div class="hero-actions" id="get-started">
+                <a class="button" href="{% if user.is_authenticated %}{% url 'core:assessment' %}{% else %}{% url 'accounts:register' %}{% endif %}">Start your assessment <span aria-hidden="true">&rarr;</span></a>
+                <a class="button button-ghost" href="#features">
+                    <span class="play-icon" aria-hidden="true">&#9654;</span> Explore features
+                </a>
+            </div>
+            <div class="hero-trust">
+                <div class="avatar-stack" aria-hidden="true">
+                    <span>AS</span><span>RK</span><span>NP</span><span>+</span>
+                </div>
+                <div>
+                    <div class="stars" aria-label="Rated five stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+                    <p>Built to guide the next generation of talent</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay">
+            <div class="visual-orbit orbit-one"></div>
+            <div class="visual-orbit orbit-two"></div>
+            <div class="ai-dashboard glass-card">
+                <div class="dashboard-top">
+                    <div>
+                        <p class="micro-label">CAREER MATCH ANALYSIS</p>
+                        <h3>Your potential map</h3>
+                    </div>
+                    <span class="live-pill"><i></i> AI active</span>
+                </div>
+                <div class="match-score">
+                    <div class="score-ring">
+                        <div><strong>92</strong><small>%</small><span>match</span></div>
+                    </div>
+                    <div>
+                        <p class="micro-label">TOP RECOMMENDATION</p>
+                        <h2>AI Engineer</h2>
+                        <p class="muted-copy">Your analytical and technical strengths align strongly.</p>
+                    </div>
+                </div>
+                <div class="skill-bars">
+                    <div><span>Problem solving</span><b>94%</b><i><em style="width: 94%"></em></i></div>
+                    <div><span>Machine learning</span><b>88%</b><i><em style="width: 88%"></em></i></div>
+                    <div><span>Python</span><b>84%</b><i><em style="width: 84%"></em></i></div>
+                </div>
+                <div class="dashboard-bottom">
+                    <span>Personalized roadmap ready</span>
+                    <b>View insights <i>&rarr;</i></b>
+                </div>
+            </div>
+            <div class="floating-card floating-card-one">
+                <span class="floating-icon">&#10022;</span>
+                <div><b>5 career paths</b><small>ranked for you</small></div>
+            </div>
+            <div class="floating-card floating-card-two">
+                <span class="floating-icon floating-icon-blue">&#10003;</span>
+                <div><b>Skill gaps found</b><small>roadmap generated</small></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-strip">
+    <div class="container stats-grid">
+        <div><strong data-count="5">0</strong><span>Career domains</span></div>
+        <div><strong data-count="16">0</strong><span>Skill dimensions</span></div>
+        <div><strong data-count="1000" data-suffix="+">0</strong><span>Training profiles</span></div>
+        <div><strong data-count="1" data-suffix=" min">0</strong><span>To gain clarity</span></div>
+    </div>
+</section>
+
+<section class="section-space" id="features">
+    <div class="container">
+        <div class="section-heading reveal">
+            <div class="eyebrow">Built around your potential</div>
+            <h2>More than a recommendation.<br><span>A career operating system.</span></h2>
+            <p>Every insight has a purpose: helping you move from uncertainty to an actionable plan.</p>
+        </div>
+        <div class="feature-grid">
+            <article class="feature-card reveal">
+                <span class="feature-icon">&#9672;</span>
+                <h3>Intelligent assessment</h3>
+                <p>Evaluate academic performance, technical abilities, soft skills, interests, and practical experience.</p>
+                <a href="#workflow">See the process <span>&rarr;</span></a>
+            </article>
+            <article class="feature-card reveal reveal-delay-short">
+                <span class="feature-icon">&#10022;</span>
+                <h3>AI-driven matches</h3>
+                <p>Compare your profile across five high-growth domains with machine-learning powered suitability scores.</p>
+                <a href="#workflow">Explore matching <span>&rarr;</span></a>
+            </article>
+            <article class="feature-card reveal reveal-delay">
+                <span class="feature-icon">&#8648;</span>
+                <h3>Growth roadmap</h3>
+                <p>Understand your strongest skills, find priority gaps, and follow a focused learning roadmap.</p>
+                <a href="#workflow">Build your path <span>&rarr;</span></a>
+            </article>
+            <article class="feature-card reveal">
+                <span class="feature-icon">&#9998;</span>
+                <h3>Career assistant</h3>
+                <p>Ask questions about roles, required skills, and learning plans in a clean conversational interface.</p>
+                <a href="#workflow">Ask smarter questions <span>&rarr;</span></a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section-space workflow-section" id="workflow">
+    <div class="container">
+        <div class="section-heading section-heading-centered reveal">
+            <div class="eyebrow">A simple, focused journey</div>
+            <h2>From profile to plan in <span>three steps.</span></h2>
+            <p>No guesswork. Answer thoughtfully, get clear insights, and leave with a direction.</p>
+        </div>
+        <div class="workflow-grid">
+            <article class="workflow-card reveal">
+                <div class="step-number">01</div>
+                <span class="workflow-icon">&#9783;</span>
+                <h3>Tell us about yourself</h3>
+                <p>Complete a guided assessment covering skills, academics, experience, and interests.</p>
+            </article>
+            <article class="workflow-card reveal reveal-delay-short">
+                <div class="step-number">02</div>
+                <span class="workflow-icon">&#10038;</span>
+                <h3>Let AI find the signal</h3>
+                <p>Our recommendation engine evaluates your profile and ranks your best-fit domains.</p>
+            </article>
+            <article class="workflow-card reveal reveal-delay">
+                <div class="step-number">03</div>
+                <span class="workflow-icon">&#8599;</span>
+                <h3>Follow your roadmap</h3>
+                <p>Review strengths, close skill gaps, and grow with your personalized learning plan.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section-space insights-section" id="insights">
+    <div class="container insights-grid">
+        <div class="insights-copy reveal">
+            <div class="eyebrow">Designed for clarity</div>
+            <h2>Understand the <span>why</span> behind every match.</h2>
+            <p>SkillSync AI gives you a complete view of your career readiness, not a black-box answer. See where you excel, what needs attention, and how to improve.</p>
+            <ul class="check-list">
+                <li><span>&#10003;</span> Ranked domain recommendations</li>
+                <li><span>&#10003;</span> Visual skill-gap breakdown</li>
+                <li><span>&#10003;</span> Four-month learning roadmap</li>
+            </ul>
+        </div>
+        <div class="insights-panel glass-card reveal reveal-delay">
+            <div class="panel-header">
+                <div>
+                    <p class="micro-label">PROFILE INSIGHTS</p>
+                    <h3>Skill readiness overview</h3>
+                </div>
+                <span class="panel-menu">&#8942;</span>
+            </div>
+            <div class="domain-list">
+                <div class="domain-item domain-active"><span><i class="domain-dot"></i> Artificial Intelligence</span><b>92%</b></div>
+                <div class="domain-item"><span><i class="domain-dot"></i> Data Science</span><b>84%</b></div>
+                <div class="domain-item"><span><i class="domain-dot"></i> Cloud Computing</span><b>67%</b></div>
+                <div class="domain-item"><span><i class="domain-dot"></i> Web Development</span><b>61%</b></div>
+            </div>
+            <div class="insight-note">
+                <span>&#10022;</span>
+                <p><b>Smart insight</b><br>Your next best step is strengthening model deployment skills.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-card reveal">
+            <div class="cta-glow"></div>
+            <div class="eyebrow">Your career clarity starts here</div>
+            <h2>Ready to discover where<br><span>your skills can take you?</span></h2>
+            <p>Take the assessment and turn your strengths into a focused career plan.</p>
+            <a class="button" href="{% if user.is_authenticated %}{% url 'core:assessment' %}{% else %}{% url 'accounts:register' %}{% endif %}">Start your free assessment <span>&rarr;</span></a>
+        </div>
+    </div>
+</section>
+{% endblock %}

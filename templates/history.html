@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Assessment History | SkillSync AI{% endblock %}
+{% block content %}
+<section class="app-section"><div class="container"><div class="app-heading compact"><div><div class="eyebrow">Progress archive</div><h1>Your assessment <span>history.</span></h1><p>Revisit past recommendations and track the direction of your growth.</p></div><a class="button" href="{% url 'core:assessment' %}">New assessment <span>&rarr;</span></a></div>
+<div class="history-list">{% for item in assessments %}<a class="history-card glass-card" href="{% url 'core:report' item.id %}"><div class="history-icon">&#10022;</div><div><p class="micro-label">{{ item.created_at|date:"d M Y, h:i A" }}</p><h3>{{ item.recommendation }}</h3><p>Top suitability score: {% for domain, score in item.scores.items %}{% if forloop.first %}{{ score|floatformat:1 }}%{% endif %}{% endfor %}</p></div><span class="history-arrow">&rarr;</span></a>{% empty %}<div class="empty-state glass-card"><h2>No assessments yet</h2><p>Take your first AI skill assessment to generate a career report.</p><a class="button" href="{% url 'core:assessment' %}">Start assessment</a></div>{% endfor %}</div></div></section>
+{% endblock %}

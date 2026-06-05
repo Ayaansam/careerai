@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Career Assessment | SkillSync AI{% endblock %}
+{% block content %}
+<section class="app-section">
+    <div class="container">
+        <div class="app-heading">
+            <div>
+                <div class="eyebrow">AI skill assessment</div>
+                <h1>Map your <span>career potential.</span></h1>
+                <p>Complete five focused steps. Your answers power a personalized machine-learning recommendation.</p>
+            </div>
+            <div class="wizard-status"><b id="step-label">Step 1 of 5</b><span><i id="wizard-progress"></i></span></div>
+        </div>
+
+        <form class="assessment-card glass-card" method="post" id="assessment-form">
+            {% csrf_token %}
+            {% if form.errors %}<div class="form-alert">Please review the highlighted fields and submit again.</div>{% endif %}
+            <div class="wizard-step active" data-step="1">
+                <div class="step-kicker">01 / Personal information</div>
+                <h2>Let's start with the basics.</h2>
+                <p>This helps us frame your recommendation around your academic journey.</p>
+                <div class="form-grid">
+                    <div class="form-group"><label for="id_name">Full name</label><input id="id_name" name="name" required value="{{ form.name.value|default:'' }}" placeholder="Enter your name"></div>
+                    <div class="form-group"><label for="id_age">Age</label><input id="id_age" name="age" type="number" min="16" max="40" required value="{{ form.age.value|default:'' }}" placeholder="21"></div>
+                    <div class="form-group form-wide"><label for="id_branch">Branch</label>{{ form.branch }}</div>
+                </div>
+            </div>
+            <div class="wizard-step" data-step="2">
+                <div class="step-kicker">02 / Academic information</div>
+                <h2>Tell us about your academic profile.</h2>
+                <p>Academic signals add context to your skill and interest profile.</p>
+                <div class="form-grid">
+                    <div class="form-group"><label for="id_cgpa">CGPA</label><input id="id_cgpa" name="cgpa" type="number" step="0.01" min="0" max="10" required value="{{ form.cgpa.value|default:'' }}" placeholder="8.25"></div>
+                    <div class="form-group"><label for="id_favorite_subject">Favorite subject</label><input id="id_favorite_subject" name="favorite_subject" required value="{{ form.favorite_subject.value|default:'' }}" placeholder="Machine Learning"></div>
+                    <div class="form-group form-wide slider-field"><label for="id_math_strength"><span>Mathematics strength</span><b>5</b></label><input id="id_math_strength" name="math_strength" type="range" min="1" max="10" value="{{ form.math_strength.value|default:'5' }}"></div>
+                </div>
+            </div>
+            <div class="wizard-step" data-step="3">
+                <div class="step-kicker">03 / Technical skills</div>
+                <h2>Rate your technical confidence.</h2>
+                <p>Be honest. The goal is a useful roadmap, not a perfect score.</p>
+                <div class="slider-grid">
+                    {% include "partials/slider.html" with name="python" label="Python" %}
+                    {% include "partials/slider.html" with name="dsa" label="Data Structures & Algorithms" %}
+                    {% include "partials/slider.html" with name="machine_learning" label="Machine Learning" %}
+                    {% include "partials/slider.html" with name="sql" label="SQL" %}
+                    {% include "partials/slider.html" with name="web_development" label="Web Development" %}
+                </div>
+            </div>
+            <div class="wizard-step" data-step="4">
+                <div class="step-kicker">04 / Soft skills</div>
+                <h2>How do you work with others?</h2>
+                <p>Strong careers are built on technical ability and human skills together.</p>
+                <div class="slider-grid">
+                    {% include "partials/slider.html" with name="communication" label="Communication" %}
+                    {% include "partials/slider.html" with name="leadership" label="Leadership" %}
+                    {% include "partials/slider.html" with name="teamwork" label="Teamwork" %}
+                    {% include "partials/slider.html" with name="presentation" label="Presentation Skills" %}
+                    {% include "partials/slider.html" with name="problem_solving" label="Problem Solving" %}
+                </div>
+            </div>
+            <div class="wizard-step" data-step="5">
+                <div class="step-kicker">05 / Interests & experience</div>
+                <h2>Finish with your practical profile.</h2>
+                <p>Your interest and experience help the model rank your strongest-fit domains.</p>
+                <div class="form-grid">
+                    <div class="form-group form-wide"><label for="id_interest">Interested domain</label>{{ form.interest }}</div>
+                    <div class="form-group"><label for="id_projects">Projects completed</label><input id="id_projects" name="projects" type="number" min="0" value="{{ form.projects.value|default:'0' }}" required></div>
+                    <div class="form-group"><label for="id_certifications">Certifications</label><input id="id_certifications" name="certifications" type="number" min="0" value="{{ form.certifications.value|default:'0' }}" required></div>
+                    <div class="form-group"><label for="id_hackathons">Hackathons participated</label><input id="id_hackathons" name="hackathons" type="number" min="0" value="{{ form.hackathons.value|default:'0' }}" required></div>
+                    <div class="form-group"><label for="id_internship_months">Internship experience (months)</label><input id="id_internship_months" name="internship_months" type="number" min="0" value="{{ form.internship_months.value|default:'0' }}" required></div>
+                </div>
+            </div>
+            <div class="wizard-actions">
+                <button class="button button-ghost wizard-prev" type="button">Back</button>
+                <button class="button wizard-next" type="button">Continue <span>&rarr;</span></button>
+                <button class="button wizard-submit" type="submit">Generate AI report <span>&rarr;</span></button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

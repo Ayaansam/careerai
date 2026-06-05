@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Log In | SkillSync AI{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-shell">
+        <div class="auth-intro">
+            <a class="auth-back" href="{% url 'core:home' %}">&larr; Back to home</a>
+            <div>
+                <div class="eyebrow"><span class="eyebrow-dot"></span> Welcome back</div>
+                <h1>Your career map is<br><span>waiting for you.</span></h1>
+                <p>Log in to continue your assessment journey, revisit your insights, and move closer to your ideal career.</p>
+            </div>
+            <div class="auth-quote">
+                <span>&#10022;</span>
+                <p>Small, focused improvements compound into extraordinary career growth.</p>
+            </div>
+        </div>
+
+        <div class="auth-card glass-card">
+            <div class="auth-card-heading">
+                <p class="micro-label">SECURE ACCOUNT ACCESS</p>
+                <h2>Log in to SkillSync</h2>
+                <p>Enter your credentials to access your dashboard.</p>
+            </div>
+
+            <form class="auth-form" method="post" novalidate>
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <div class="form-alert">{{ form.non_field_errors|striptags }}</div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label for="{{ form.username.id_for_label }}">Username</label>
+                    {{ form.username }}
+                    {% for error in form.username.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.password.id_for_label }}">Password</label>
+                    <div class="password-wrap">
+                        {{ form.password }}
+                        <button class="password-toggle" type="button" aria-label="Show password">Show</button>
+                    </div>
+                    {% for error in form.password.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                </div>
+                <button class="button auth-submit" type="submit">Log in <span>&rarr;</span></button>
+            </form>
+
+            <p class="auth-switch">New to SkillSync AI? <a href="{% url 'accounts:register' %}">Create an account</a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}

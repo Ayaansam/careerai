@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Career Report | SkillSync AI{% endblock %}
+{% block content %}
+<section class="app-section report-section">
+    <div class="container">
+        <div class="app-heading compact">
+            <div><div class="eyebrow">AI career report</div><h1>Your path is <span>taking shape.</span></h1><p>Generated for {{ result.assessment_data.name }} on {{ result.created_at|date:"d M Y" }}.</p></div>
+            <a class="button button-ghost" href="{% url 'core:assessment' %}">Retake assessment</a>
+        </div>
+        <div class="report-grid">
+            <article class="report-hero glass-card">
+                <p class="micro-label">YOUR BEST CAREER MATCH</p>
+                <div class="report-match"><div class="report-score">{{ scores.0.score|floatformat:0 }}<small>%</small></div><div><h2>{{ result.recommendation }}</h2><p>Your profile shows strong alignment with this career direction.</p></div></div>
+            </article>
+            <article class="report-card glass-card span-two">
+                <div class="card-title"><div><p class="micro-label">RANKED RECOMMENDATIONS</p><h3>Top career domains</h3></div></div>
+                <div class="rank-list">{% for item in scores %}<div class="rank-row"><span><b>{{ forloop.counter|stringformat:"02d" }}</b>{{ item.domain }}</span><div><i><em style="width: {{ item.score }}%"></em></i><strong>{{ item.score|floatformat:1 }}%</strong></div></div>{% endfor %}</div>
+            </article>
+            <article class="report-card glass-card"><p class="micro-label">YOUR ADVANTAGE</p><h3>Core strengths</h3><ul class="report-list positive">{% for item in result.strengths %}<li><span>&#10003;</span>{{ item }}</li>{% endfor %}</ul></article>
+            <article class="report-card glass-card"><p class="micro-label">SKILL-GAP ANALYSIS</p><h3>Focus areas</h3><ul class="report-list warning">{% for item in result.weaknesses %}<li><span>&uarr;</span>{{ item }}</li>{% endfor %}</ul></article>
+            <article class="report-card glass-card span-two"><p class="micro-label">PERSONALIZED LEARNING PLAN</p><h3>Your four-month roadmap</h3><div class="roadmap">{% for month, task in result.roadmap %}<div><b>{{ month }}</b><span>{{ forloop.counter }}</span><p>{{ task }}</p></div>{% endfor %}</div></article>
+        </div>
+    </div>
+</section>
+{% endblock %}
